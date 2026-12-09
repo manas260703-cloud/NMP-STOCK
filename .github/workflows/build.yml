@@ -1,0 +1,28 @@
+
+name: Build NMP STOCK
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [ia32, x64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - run: npm install
+
+      - run: npx electron-builder --win nsis --${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NMP-STOCK-${{ matrix.arch }}
+          path: dist/*.exe
+          if-no-files-found: error
