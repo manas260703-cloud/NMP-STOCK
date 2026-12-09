@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Nihar Mobile Point — Professional 2026</title>
+<style>
+:root{
+  --bg:#070a10;--panel:#0e1520;--panel2:#121c29;--line:#26364a;
+  --text:#f7f9fc;--muted:#9eabba;--gold:#f3b63f;--green:#37d39a;
+  --blue:#3fa7ff;--red:#ff5d68;--purple:#9b7cff;
+}
+*{box-sizing:border-box} body{margin:0;background:
+radial-gradient(circle at 5% 0%,rgba(243,182,63,.10),transparent 28%),
+radial-gradient(circle at 95% 0%,rgba(63,167,255,.08),transparent 30%),var(--bg);
+color:var(--text);font-family:Arial,system-ui,sans-serif}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:rgba(7,10,16,.94);backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;
+font-weight:900;color:var(--gold);font-size:14px;box-shadow:0 0 20px rgba(243,182,63,.12)}
+.brandTitle{font-size:22px;font-weight:800}.brandTitle span{color:var(--gold)}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}.topright{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);padding:8px 11px;border-radius:999px;color:var(--muted);font-size:12px}
+.app{display:flex;min-height:calc(100vh - 71px)}
+.side{width:235px;border-right:1px solid var(--line);padding:12px;position:sticky;top:71px;height:calc(100vh - 71px);overflow:auto;background:rgba(8,12,18,.72)}
+.nav{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;color:#dce3eb;margin-bottom:5px;border:1px solid transparent}
+.nav:hover,.nav.active{background:#172231;border-color:#34465c;color:#fff}.nav.active{box-shadow:inset 3px 0 var(--gold)}
+.main{flex:1;min-width:0;padding:18px;max-width:1500px;margin:auto;width:100%}
+.page{display:none}.page.active{display:block}
+.hero{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:14px}
+.hero h1{margin:0;font-size:24px}.hero p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #3b4d63;background:#162334;color:#fff;border-radius:10px;padding:10px 13px;font-weight:700}
+.btn.gold{background:linear-gradient(#eab24a,#bd7f18);border-color:#f0bd5b;color:#101319}
+.btn.red{background:#451d26;border-color:#74303b}.btn.green{background:#123c30;border-color:#287a60}
+.btn.blue{background:#12324d;border-color:#2f79b3}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,rgba(18,28,41,.98),rgba(10,16,25,.98));border:1px solid var(--line);
+border-radius:15px;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.kpi{min-height:105px}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:27px;font-weight:900;margin-top:10px}.kpi .hint{font-size:11px;color:var(--green);margin-top:5px}
+.brandbar{display:flex;gap:9px;overflow:auto;padding:3px 1px 12px}.brandCard{min-width:105px;padding:12px;border-radius:13px;border:1px solid #35465a;background:#111a26;text-align:center}
+.brandMark{font-size:18px;font-weight:900;margin-bottom:6px}.brandName{font-size:12px;font-weight:700}
+.searchrow{display:grid;grid-template-columns:1fr 170px 170px auto;gap:8px;margin:12px 0}
+input,select,textarea{width:100%;background:#090f17;color:#fff;border:1px solid #314256;border-radius:10px;padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(243,182,63,.10)}
+table{width:100%;border-collapse:collapse}.scroll{overflow:auto}
+th,td{padding:10px;border-bottom:1px solid #223043;text-align:left;vertical-align:top;font-size:13px}
+th{background:#172332;color:#fff;position:sticky;top:0}.muted{color:var(--muted)}
+.tag{display:inline-block;padding:4px 7px;border-radius:7px;font-size:11px;font-weight:800}
+.stockok{color:#55e2a9}.stocklow{color:#ffd166}.stockout{color:#ff6b73}
+.sectionTitle{font-size:17px;font-weight:800;margin-bottom:10px}.two{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.full{grid-column:1/-1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:15px;z-index:30}
+.modal.show{display:flex}.modalBox{width:min(700px,100%);max-height:90vh;overflow:auto;background:#101824;border:1px solid #34475d;border-radius:16px;padding:17px}
+.close{float:right;background:none;border:0;color:#fff;font-size:22px}
+.alert{border:1px solid #5a343b;background:#25151a;border-radius:11px;padding:10px;margin-bottom:7px;display:flex;justify-content:space-between;gap:8px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.footer{margin-top:18px;color:#718092;font-size:11px;text-align:center;padding:15px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:750px){
+ .top{padding:10px}.topright .pill{display:none}.side{width:68px;padding:8px}.nav{justify-content:center;padding:12px 6px}.nav span:last-child{display:none}
+ .main{padding:10px}.brandTitle{font-size:18px}.sub{display:none}.grid{grid-template-columns:repeat(2,1fr)}.searchrow{grid-template-columns:1fr 1fr}.searchrow .wide{grid-column:1/-1}
+ .formgrid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.actions{width:100%}
+ table.mobile td{display:block;border-bottom:0;padding:7px}.mobile thead{display:none}.mobile tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:5px;background:#0b121b}
+ .mobile td:before{content:attr(data-label);display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:2px}
+}
+
+/* Easy compatibility editing */
+#fModels{
+  min-height:180px !important;
+  height:180px !important;
+  resize:vertical !important;
+  line-height:1.55 !important;
+  font-size:16px !important;
+  padding:14px !important;
+}
+.modalBox{padding:20px !important}
+.modalBox label.muted{display:block;margin-bottom:6px;font-size:13px}
+@media(max-width:750px){
+  #fModels{min-height:240px !important;height:240px !important;font-size:16px !important}
+  .modalBox{width:100% !important;max-height:calc(100vh - 20px) !important;padding:16px !important}
+}
+
+
+#fModels{min-height:150px;resize:vertical;line-height:1.55}
+@media(max-width:750px){#fModels{min-height:210px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">NMP</div>
+  <div><div class="brandTitle"><span>Nihar</span> Mobile Point</div><div class="sub">Mobile Parts & Repair Management • Professional 2026 Edition</div></div>
+  <div class="topright"><div class="pill" id="clock">--:--</div><div class="pill">Offline • Local Data</div></div>
+</header>
+
+<div class="app">
+<aside class="side">
+  <div class="nav active" onclick="go('dashboard',this)">🏠 <span>Dashboard</span></div>
+  <div class="nav" onclick="go('inventory',this)">📦 <span>Stock / Inventory</span></div>
+  <div class="nav" onclick="openItem()">➕ <span>Add New Item</span></div>
+  <div class="nav" onclick="go('sales',this)">🛒 <span>Sales / Sell</span></div>
+  <div class="nav" onclick="go('purchase',this)">🧾 <span>Purchase / Buy</span></div>
+  <div class="nav" onclick="go('orders',this)">🔔 <span>Order / Reorder</span></div>
+  <div class="nav" onclick="go('brands',this)">🎨 <span>Brand Management</span></div>
+  <div class="nav" onclick="go('reports',this)">📊 <span>Reports</span></div>
+  <div class="nav" onclick="go('backup',this)">💾 <span>Backup / Restore</span></div>
+  <div class="nav" onclick="go('settings',this)">⚙️ <span>Settings</span></div>
+</aside>
+
+<main class="main">
+<section id="dashboard" class="page active">
+  <div class="hero"><div><h1>Dashboard</h1><p>Everything for your mobile repair shop in one place.</p></div><div class="actions"><button class="btn gold" onclick="openItem()">＋ Add New Stock</button><button class="btn blue" onclick="go('sales')">New Sale</button></div></div>
+  <div class="brandbar" id="brandbar"></div>
+  <div class="grid" id="kpis"></div>
+  <div class="card" style="margin-top:12px"><div class="sectionTitle">Quick Search</div>
+    <div class="searchrow"><input class="wide" id="dashSearch" placeholder="Search item, model, brand, dealer or category..." oninput="renderDashboard()"><select id="dashBrand" onchange="renderDashboard()"></select><select id="dashCat" onchange="renderDashboard()"></select><button class="btn" onclick="clearDash()">Clear</button></div>
+  </div>
+  <div class="two">
+    <div class="card"><div class="sectionTitle">Stock Overview</div><div class="scroll" id="dashTable"></div></div>
+    <div class="card"><div class="sectionTitle">Low Stock Alerts</div><div id="dashAlerts"></div></div>
+  </div>
+</section>
+
+<section id="inventory" class="page">
+ <div class="hero"><div><h1>Stock / Inventory</h1><p>Manage displays, sub-boards, tempered glass and all repair parts.</p></div><button class="btn gold" onclick="openItem()">＋ Add Item</button></div>
+ <div class="card"><div class="searchrow"><input class="wide" id="invSearch" placeholder="Search item / model / brand / dealer..." oninput="renderInventory()"><select id="invBrand" onchange="renderInventory()"></select><select id="invCat" onchange="renderInventory()"><option value="">All Categories</option></select><button class="btn" onclick="resetInv()">Reset</button></div><div class="scroll" id="inventoryTable"></div></div>
+</section>
+
+<section id="sales" class="page">
+ <div class="hero"><div><h1>Sales / Sell</h1><p>Sell stock and automatically reduce inventory.</p></div></div>
+ <div class="two"><div class="card"><div class="sectionTitle">New Sale</div><div class="formgrid">
+ <div class="full"><label class="muted">Item</label><select id="saleItem"></select></div>
+ <div><label class="muted">Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
+ <div><label class="muted">Customer / Note</label><input id="saleNote" placeholder="Optional"></div>
+ <div class="full"><button class="btn green" onclick="sellNow()">✓ Complete Sale</button></div></div></div>
+ <div class="card"><div class="sectionTitle">Today</div><div id="saleToday"></div></div></div>
+</section>
+
+<section id="purchase" class="page">
+ <div class="hero"><div><h1>Purchase / Buy</h1><p>Add incoming stock with dealer and purchase price.</p></div></div>
+ <div class="card"><div class="sectionTitle">New Purchase</div><div class="formgrid">
+ <div><label class="muted">Item</label><select id="purchaseItem"></select></div>
+ <div><label class="muted">Quantity</label><input id="purchaseQty" type="number" min="1" value="1"></div>
+ <div><label class="muted">Dealer / Supplier</label><input id="purchaseDealer" placeholder="Dealer name"></div>
+ <div><label class="muted">Buy Price / PC</label><input id="purchasePrice" type="number" min="0" step="0.01" placeholder="0"></div>
+ <div class="full"><button class="btn blue" onclick="purchaseNow()">＋ Add Purchase</button></div></div></div>
+</section>
+
+<section id="orders" class="page">
+ <div class="hero"><div><h1>Order / Reorder</h1><p>Items at or below minimum stock appear automatically.</p></div></div>
+ <div class="card"><div class="sectionTitle">Automatic Order List</div><div id="orderTable"></div></div>
+</section>
+
+<section id="brands" class="page">
+ <div class="hero"><div><h1>Brand Management</h1><p>Every brand can have its own color identity. Add any brand you use.</p></div><button class="btn gold" onclick="openBrand()">＋ Add Brand</button></div>
+ <div class="card"><div class="sectionTitle">Your Brands</div><div class="scroll" id="brandTable"></div></div>
+</section>
+
+<section id="reports" class="page">
+ <div class="hero"><div><h1>Reports</h1><p>Simple business totals from your saved local data.</p></div></div>
+ <div class="grid" id="reportKpis"></div>
+ <div class="card" style="margin-top:12px"><div class="sectionTitle">Recent Activity</div><div id="activity"></div></div>
+</section>
+
+<section id="backup" class="page">
+ <div class="hero"><div><h1>Backup / Restore</h1><p>Your data stays on this device. Export a backup before changing phones or PCs.</p></div></div>
+ <div class="card"><div class="actions"><button class="btn gold" onclick="exportBackup()">⬇ Export Backup</button><button class="btn blue" onclick="document.getElementById('backupFile').click()">⬆ Import Backup</button><button class="btn" onclick="window.print()">🖨 Print</button><input id="backupFile" type="file" accept=".json" hidden onchange="importBackup(event)"></div><p class="muted">No Gmail or internet is required for normal stock use.</p></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="hero"><div><h1>Settings</h1><p>Shop details and local app controls.</p></div></div>
+ <div class="card"><div class="formgrid">
+  <div><label class="muted">Shop Name</label><input id="setShop" value="Nihar Mobile Point"></div>
+  <div><label class="muted">Location</label><input id="setLocation" value="Chandan Bazar, Dhenkanal"></div>
+  <div><label class="muted">Currency</label><select id="setCurrency"><option>₹</option><option>$</option><option>€</option></select></div>
+  <div><label class="muted">Low Stock Rule</label><select id="setRule"><option value="lte">Stock ≤ Minimum</option><option value="lt">Stock &lt; Minimum</option></select></div>
+  <div class="full"><button class="btn gold" onclick="saveSettings()">Save Settings</button></div>
+ </div></div>
+</section>
+
+<div class="footer">Nihar Mobile Point • Professional 2026 Edition • Local-first stock management</div>
+</main>
+</div>
+
+<!-- Item Modal -->
+<div class="modal" id="itemModal"><div class="modalBox"><button class="close" onclick="closeModal('itemModal')">×</button><h2 id="itemModalTitle">Add New Item</h2>
+<div class="formgrid">
+ <div><label class="muted">Item Name</label><input id="fName" placeholder="e.g. A78 Display"></div>
+ <div><label class="muted">Brand</label><select id="fBrand"></select></div>
+ <div><label class="muted">Category</label><select id="fCat"><option>Display</option><option>Sub Board</option><option>Tempered Glass</option><option>Battery</option><option>Back Panel</option><option>Camera</option><option>Charging Flex</option><option>Speaker</option><option>Other Parts</option></select></div>
+ <div><label class="muted">Dealer / Supplier</label><input id="fDealer" placeholder="Dealer name"></div>
+ <div class="full">
+  <label class="muted">Compatibility Models</label>
+  <div class="actions" style="margin:7px 0">
+   <button type="button" class="btn blue" id="modelLineBtn" onclick="setModelMode('line')">☷ List / Line by Line</button>
+   <button type="button" class="btn" id="modelBulkBtn" onclick="setModelMode('bulk')">＋ Bulk Paste</button>
+  </div>
+  <div class="muted" id="modelModeHelp" style="font-size:12px;margin:5px 0">Enter one model on each line.</div>
+  <textarea id="fModels" rows="6" placeholder="OPPO A15&#10;OPPO A16&#10;Realme C11" oninput="renderModelPreview()"></textarea>
+  <div class="muted" id="modelPreview" style="font-size:12px;margin-top:7px">0 models added</div>
+  <div id="modelListPreview" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+ </div>
+ <div><label class="muted">Current Stock</label><input id="fQty" type="number" min="0" value="0"></div>
+ <div><label class="muted">Minimum Stock</label><input id="fMin" type="number" min="0" value="1"></div>
+ <div><label class="muted">Order Quantity</label><input id="fOrder" type="number" min="1" value="3"></div>
+ <div><label class="muted">Purchase Price / PC</label><input id="fBuy" type="number" min="0" step="0.01" value="0"></div>
+ <div><label class="muted">Selling Price / PC</label><input id="fSell" type="number" min="0" step="0.01" value="0"></div>
+ <div class="full"><button class="btn gold" onclick="saveItem()">Save Item</button></div>
+</div></div></div>
+
+<!-- Brand Modal -->
+<div class="modal" id="brandModal"><div class="modalBox"><button class="close" onclick="closeModal('brandModal')">×</button><h2>Add Brand</h2>
+<div class="formgrid"><div><label class="muted">Brand Name</label><input id="bName" placeholder="e.g. Nokia"></div>
+<div><label class="muted">Logo Text</label><input id="bLogo" placeholder="e.g. N"></div>
+<div><label class="muted">Brand Color</label><input id="bColor" type="color" value="#3fa7ff"></div>
+<div class="full"><button class="btn gold" onclick="saveBrand()">Save Brand</button></div></div></div></div>
+
+<script>
+const KEY='NMP_PRO_2026_V1';
+const baseBrands=[
+ {id:'oppo',name:'OPPO',logo:'oppo',color:'#20b955'},
+ {id:'vivo',name:'vivo',logo:'vivo',color:'#1976ff'},
+ {id:'samsung',name:'Samsung',logo:'S',color:'#3157d5'},
+ {id:'xiaomi',name:'Xiaomi',logo:'mi',color:'#ff6900'},
+ {id:'realme',name:'realme',logo:'realme',color:'#ffd21c'},
+ {id:'oneplus',name:'OnePlus',logo:'1+',color:'#e51c2a'},
+ {id:'motorola',name:'motorola',logo:'M',color:'#2b83d7'},
+ {id:'iqoo',name:'iQOO',logo:'iQOO',color:'#f4c400'},
+ {id:'infinix',name:'Infinix',logo:'I',color:'#8138d6'},
+ {id:'tecno',name:'TECNO',logo:'T',color:'#2787ff'},
+ {id:'lava',name:'LAVA',logo:'L',color:'#ee315c'}
+];
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{items:[],sales:[],purchases:[],brands:baseBrands,settings:{shop:'Nihar Mobile Point',location:'Chandan Bazar, Dhenkanal',currency:'₹',rule:'lte'}};
+if(!db.brands||!db.brands.length)db.brands=baseBrands;
+let editId=null;
+let modelMode='line';
+function parseModels(value){
+ const raw=String(value||'').replace(/\r/g,'\n').split(/[\n,;]+/);
+ const seen={}; const out=[];
+ raw.forEach(v=>{const name=v.trim().replace(/^[-•]+\s*/, '');if(name){const key=name.toLowerCase();if(!seen[key]){seen[key]=1;out.push(name)}}});
+ return out;
+}
+function setModelMode(mode){
+ modelMode=mode==='bulk'?'bulk':'line';
+ const ta=document.getElementById('fModels');
+ document.getElementById('modelLineBtn').className='btn '+(modelMode==='line'?'blue':'');
+ document.getElementById('modelBulkBtn').className='btn '+(modelMode==='bulk'?'blue':'');
+ document.getElementById('modelModeHelp').textContent=modelMode==='line'?'Enter one compatible phone model on each line.':'Paste many models together; commas, semicolons or new lines are accepted.';
+ ta.placeholder=modelMode==='line'?'OPPO A15\nOPPO A16\nRealme C11':'OPPO A15, OPPO A16, Realme C11; Vivo Y12';
+ renderModelPreview();
+}
+function renderModelPreview(){
+ const list=parseModels(document.getElementById('fModels').value);
+ document.getElementById('modelPreview').textContent=list.length+' unique model(s)';
+ document.getElementById('modelListPreview').innerHTML=list.slice(0,40).map(x=>'<span class="tag" style="background:#172b3c;color:#dcecff;border:1px solid #34516b">'+esc(x)+'</span>').join('')+(list.length>40?'<span class="tag">+'+(list.length-40)+' more</span>':'');
+}
+
+
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function money(n){return (db.settings.currency||'₹')+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function brand(id){return db.brands.find(b=>b.id===id)||{name:'Other',logo:'?',color:'#64748b'}}
+function isLow(i){return db.settings.rule==='lt'?Number(i.qty)<Number(i.min):Number(i.qty)<=Number(i.min)}
+function stockClass(i){return Number(i.qty)<=0?'stockout':isLow(i)?'stocklow':'stockok'}
+function today(){return new Date().toISOString().slice(0,10)}
+function go(id,el){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
+ renderAll();
+}
+function fillSelect(id,arr,allText){
+ const el=document.getElementById(id);if(!el)return;const old=el.value;
+ el.innerHTML=(allText?`<option value="">${allText}</option>`:'')+arr.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+ if([...el.options].some(o=>o.value===old))el.value=old;
+}
+function cats(){return [...new Set(db.items.map(i=>i.cat).filter(Boolean))].sort()}
+function renderBrandBar(){
+ document.getElementById('brandbar').innerHTML=db.brands.map(b=>`<div class="brandCard" style="border-color:${b.color}66;background:linear-gradient(145deg,${b.color}22,#111a26)">
+ <div class="brandMark" style="color:${b.color}">${esc(b.logo)}</div><div class="brandName">${esc(b.name)}</div></div>`).join('');
+}
+function renderFilters(){
+ ['dashBrand','invBrand'].forEach(id=>fillSelect(id,db.brands,'All Brands'));
+ const d=document.getElementById('dashCat'),i=document.getElementById('invCat');
+ if(d)d.innerHTML='<option value="">All Categories</option>'+cats().map(x=>`<option>${esc(x)}</option>`).join('');
+ if(i)i.innerHTML='<option value="">All Categories</option>'+cats().map(x=>`<option>${esc(x)}</option>`).join('');
+ fillSelect('fBrand',db.brands);
+ const options=db.items.map(i=>`<option value="${i.id}">${esc(i.name)} • ${esc(brand(i.brand).name)} • Stock ${i.qty}</option>`).join('');
+ ['saleItem','purchaseItem'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">Select item</option>'+options});
+}
+function renderKpis(){
+ const stock=db.items.reduce((a,i)=>a+Number(i.qty),0),sales=db.sales.filter(x=>x.date.slice(0,10)===today()).reduce((a,x)=>a+Number(x.total),0);
+ const pur=db.purchases.filter(x=>x.date.slice(0,10)===today()).reduce((a,x)=>a+Number(x.total),0),low=db.items.filter(isLow).length;
+ const order=db.items.filter(isLow).reduce((a,i)=>a+Number(i.orderQty||1),0);
+ document.getElementById('kpis').innerHTML=[
+ ['📦','Total Stock',stock+' PCS','All items'],
+ ['🛒','Today Sales',money(sales),'Completed sales'],
+ ['🧾','Today Purchase',money(pur),'Incoming stock'],
+ ['⚠️','Low Stock',low+' Items',low?'Needs attention':'All OK'],
+ ['🔔','Order Quantity',order+' PCS','Automatic reorder']
+ ].map(x=>`<div class="card kpi"><div class="label">${x[0]} ${x[1]}</div><div class="value">${x[2]}</div><div class="hint">${x[3]}</div></div>`).join('');
+}
+function itemRows(list){
+ return list.map(i=>{const b=brand(i.brand);return `<tr>
+ <td data-label="Item">${esc(i.name)}</td><td data-label="Brand"><span class="tag" style="background:${b.color}22;color:${b.color};border:1px solid ${b.color}55">${esc(b.logo)} ${esc(b.name)}</span></td>
+ <td data-label="Category">${esc(i.cat)}</td><td data-label="Compatibility">${esc(i.models||'—')}</td>
+ <td data-label="Stock"><b class="${stockClass(i)}">${i.qty}</b></td><td data-label="Buy">${money(i.buy)}</td><td data-label="Sell">${money(i.sell)}</td>
+ <td data-label="Action"><button class="btn" onclick="editItem('${i.id}')">Edit</button> <button class="btn red" onclick="deleteItem('${i.id}')">Delete</button></td></tr>`}).join('');
+}
+function table(list){
+ if(!list.length)return '<div class="empty">No items found.</div>';
+ return `<table class="mobile"><thead><tr><th>Item</th><th>Brand</th><th>Category</th><th>Compatibility</th><th>Stock</th><th>Buy</th><th>Sell</th><th>Action</th></tr></thead><tbody>${itemRows(list)}</tbody></table>`;
+}
+function renderDashboard(){
+ renderKpis();
+ const q=(document.getElementById('dashSearch')?.value||'').toLowerCase(),br=document.getElementById('dashBrand')?.value||'',cat=document.getElementById('dashCat')?.value||'';
+ const list=db.items.filter(i=>!q||(i.name+' '+i.models+' '+brand(i.brand).name+' '+i.dealer+' '+i.cat).toLowerCase().includes(q)).filter(i=>!br||i.brand===br).filter(i=>!cat||i.cat===cat);
+ document.getElementById('dashTable').innerHTML=table(list.slice(0,20));
+ document.getElementById('dashAlerts').innerHTML=db.items.filter(isLow).slice(0,12).map(i=>`<div class="alert"><span><b>${esc(i.name)}</b><br><small class="muted">${esc(brand(i.brand).name)} • ${esc(i.models||'No model')}</small></span><b class="stocklow">${i.qty} / order ${i.orderQty||1}</b></div>`).join('')||'<div class="empty">✓ No low-stock items.</div>';
+}
+function renderInventory(){
+ const q=(document.getElementById('invSearch')?.value||'').toLowerCase(),br=document.getElementById('invBrand')?.value||'',cat=document.getElementById('invCat')?.value||'';
+ let list=db.items.filter(i=>!q||(i.name+' '+i.models+' '+brand(i.brand).name+' '+i.dealer+' '+i.cat).toLowerCase().includes(q)).filter(i=>!br||i.brand===br).filter(i=>!cat||i.cat===cat);
+ document.getElementById('inventoryTable').innerHTML=table(list);
+}
+function renderOrders(){
+ const list=db.items.filter(isLow);
+ document.getElementById('orderTable').innerHTML=list.length?`<table class="mobile"><thead><tr><th>Item</th><th>Brand</th><th>Compatibility</th><th>Dealer</th><th>Current</th><th>Order</th></tr></thead><tbody>${list.map(i=>`<tr><td data-label="Item">${esc(i.name)}</td><td data-label="Brand">${esc(brand(i.brand).name)}</td><td data-label="Compatibility">${esc(i.models||'—')}</td><td data-label="Dealer">${esc(i.dealer||'—')}</td><td data-label="Current"><b class="stocklow">${i.qty}</b></td><td data-label="Order"><b>${i.orderQty||1} PCS</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">✓ No items need ordering.</div>';
+}
+function renderBrands(){
+ document.getElementById('brandTable').innerHTML=`<table class="mobile"><thead><tr><th>Brand</th><th>Items</th><th>Action</th></tr></thead><tbody>`+
+ db.brands.map(b=>`<tr><td data-label="Brand"><span class="tag" style="background:${b.color};color:#fff;font-size:14px;padding:7px 11px">${esc(b.logo)}</span></td><td data-label="Items">${db.items.filter(i=>i.brand===b.id).length}</td><td data-label="Action"><button class="btn red" onclick="deleteBrand('${b.id}')">Delete</button></td></tr>`).join('')+'</tbody></table>';
+}
+function renderSales(){
+ const list=db.sales.slice().reverse().slice(0,50);
+ document.getElementById('saleToday').innerHTML=list.length?list.map(x=>`<div class="alert"><span>${esc(x.name)}<br><small class="muted">${esc(x.qty)} PCS • ${esc(x.date)}</small></span><b>${money(x.total)}</b></div>`).join(''):'<div class="empty">No sales yet.</div>';
+}
+function renderReports(){
+ const sales=db.sales.reduce((a,x)=>a+Number(x.total),0),purchase=db.purchases.reduce((a,x)=>a+Number(x.total),0),profit=db.sales.reduce((a,x)=>a+((Number(x.sell)||0)-(Number(x.buy)||0))*Number(x.qty),0);
+ document.getElementById('reportKpis').innerHTML=[['Sales',money(sales)],['Purchase',money(purchase)],['Gross Profit',money(profit)],['Total Items',db.items.length],['Low Stock',db.items.filter(isLow).length]].map(x=>`<div class="card kpi"><div class="label">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
+ document.getElementById('activity').innerHTML=db.sales.slice(-10).reverse().map(x=>`<div class="alert"><span>${esc(x.name)} • ${x.qty} PCS</span><b>${money(x.total)}</b></div>`).join('')||'<div class="empty">No activity yet.</div>';
+}
+function openItem(id=null){editId=id;document.getElementById('itemModalTitle').textContent=id?'Edit Item':'Add New Item';renderFilters();
+ if(id){const i=db.items.find(x=>x.id===id);if(!i)return;for(const [k,v] of Object.entries({fName:i.name,fBrand:i.brand,fCat:i.cat,fDealer:i.dealer,fModels:i.models,fQty:i.qty,fMin:i.min,fOrder:i.orderQty,fBuy:i.buy,fSell:i.sell})){const el=document.getElementById(k);if(el)el.value=v??''}}
+ else {['fName','fDealer','fModels'].forEach(k=>document.getElementById(k).value='');document.getElementById('fQty').value=0;document.getElementById('fMin').value=1;document.getElementById('fOrder').value=3;document.getElementById('fBuy').value=0;document.getElementById('fSell').value=0}
+ setModelMode('line');renderModelPreview();document.getElementById('itemModal').classList.add('show');
+ setTimeout(()=>{const ta=document.getElementById('fModels'); if(ta){ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); ta.scrollIntoView({block:'center',behavior:'smooth'});}},120)}
+function editItem(id){openItem(id)}
+function saveItem(){
+ const name=document.getElementById('fName').value.trim();if(!name){alert('Enter Item Name');return}
+ const data={name,brand:document.getElementById('fBrand').value,cat:document.getElementById('fCat').value,dealer:document.getElementById('fDealer').value.trim(),models:parseModels(document.getElementById('fModels').value).join('\n'),qty:+document.getElementById('fQty').value||0,min:+document.getElementById('fMin').value||0,orderQty:+document.getElementById('fOrder').value||1,buy:+document.getElementById('fBuy').value||0,sell:+document.getElementById('fSell').value||0};
+ if(editId){Object.assign(db.items.find(i=>i.id===editId),data)}else db.items.push({id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(),...data});
+ closeModal('itemModal');saveDB()
+}
+function deleteItem(id){if(confirm('Delete this item?')){db.items=db.items.filter(i=>i.id!==id);saveDB()}}
+function sellNow(){
+ const id=document.getElementById('saleItem').value,qty=+document.getElementById('saleQty').value||0;if(!id||qty<1){alert('Select item and quantity');return}
+ const i=db.items.find(x=>x.id===id);if(!i||i.qty<qty){alert('Not enough stock.');return}
+ i.qty-=qty;db.sales.push({date:new Date().toISOString(),name:i.name,qty,total:qty*i.sell,buy:i.buy,sell:i.sell,note:document.getElementById('saleNote').value});
+ document.getElementById('saleNote').value='';saveDB();alert('Sale completed. Stock updated automatically.')
+}
+function purchaseNow(){
+ const id=document.getElementById('purchaseItem').value,qty=+document.getElementById('purchaseQty').value||0;if(!id||qty<1){alert('Select item and quantity');return}
+ const i=db.items.find(x=>x.id===id),price=+document.getElementById('purchasePrice').value||i.buy;
+ i.qty+=qty;i.buy=price;if(document.getElementById('purchaseDealer').value.trim())i.dealer=document.getElementById('purchaseDealer').value.trim();
+ db.purchases.push({date:new Date().toISOString(),name:i.name,qty,total:qty*price,buy:price});saveDB();alert('Purchase added and stock updated.')
+}
+function openBrand(){document.getElementById('bName').value='';document.getElementById('bLogo').value='';document.getElementById('bColor').value='#3fa7ff';document.getElementById('brandModal').classList.add('show')}
+function saveBrand(){
+ const name=document.getElementById('bName').value.trim();if(!name){alert('Enter brand name');return}
+ const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now();
+ db.brands.push({id,name,logo:document.getElementById('bLogo').value.trim()||name.slice(0,2).toUpperCase(),color:document.getElementById('bColor').value});
+ closeModal('brandModal');saveDB()
+}
+function deleteBrand(id){
+ if(db.items.some(i=>i.brand===id)){alert('This brand has items. Change those items first.');return}
+ if(confirm('Delete this brand?')){db.brands=db.brands.filter(b=>b.id!==id);saveDB()}
+}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Nihar_Mobile_Point_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)
+}
+function importBackup(e){
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.items||!x.brands)throw Error();db=x;saveDB();alert('Backup restored successfully.')}catch{alert('Invalid backup file.')}};r.readAsText(f)
+}
+function saveSettings(){db.settings.shop=document.getElementById('setShop').value.trim()||'Nihar Mobile Point';db.settings.location=document.getElementById('setLocation').value.trim();db.settings.currency=document.getElementById('setCurrency').value;db.settings.rule=document.getElementById('setRule').value;saveDB();alert('Settings saved.')}
+function clearDash(){document.getElementById('dashSearch').value='';document.getElementById('dashBrand').value='';document.getElementById('dashCat').value='';renderDashboard()}
+function resetInv(){document.getElementById('invSearch').value='';document.getElementById('invBrand').value='';document.getElementById('invCat').value='';renderInventory()}
+function renderAll(){renderBrandBar();renderFilters();renderDashboard();renderInventory();renderOrders();renderBrands();renderSales();renderReports();
+ document.getElementById('setShop').value=db.settings.shop;document.getElementById('setLocation').value=db.settings.location;document.getElementById('setCurrency').value=db.settings.currency;document.getElementById('setRule').value=db.settings.rule}
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+setInterval(tick,1000);tick();renderAll();
+</script>
+</body>
+</html>
